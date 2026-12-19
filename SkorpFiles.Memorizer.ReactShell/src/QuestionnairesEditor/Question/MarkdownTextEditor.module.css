@@ -1,0 +1,39 @@
+.Toolbar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    column-gap: 10px;
+    margin-top: 5px;
+    /* The same size in the question text area, where the font is larger. */
+    font-size: 1rem;
+}
+
+.Toolbar label {
+    cursor: pointer;
+}
+
+.AttachImageButton {
+    display: flex;
+    padding: 2px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.AttachImageButton:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+.Preview {
+    margin-top: 5px;
+    padding: 5px 10px 10px 10px;
+    border: 1px dashed gray;
+    border-radius: 5px;
+}
+
+.PreviewCaption {
+    margin-bottom: 5px;
+    font-size: 0.8rem;
+    color: gray;
+}
