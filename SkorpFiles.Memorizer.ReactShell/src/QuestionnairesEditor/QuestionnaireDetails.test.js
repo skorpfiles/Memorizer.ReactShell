@@ -114,6 +114,25 @@ test('shows the preview and enables attaching images only when Markdown is check
     await screen.findByText(/Question text/);
 });
 
+test('uses the Markdown flags of the last saved question for the next new one', async () => {
+    await startEditing();
+    fireEvent.click(screen.getAllByLabelText("Markdown")[1]);
+    fireEvent.click(screen.getByAltText("save"));
+    await waitFor(() => expect(screen.queryByAltText("save")).not.toBeInTheDocument());
+
+    fireEvent.click(screen.getByText("Add a question"));
+    expect(screen.getByPlaceholderText("Type the question.")).toHaveValue("");
+    expect(screen.getAllByLabelText("Markdown")[0]).not.toBeChecked();
+    expect(screen.getAllByLabelText("Markdown")[1]).toBeChecked();
+
+    // Changes that are not saved are not remembered, like the type and the estimated training time.
+    fireEvent.click(screen.getAllByLabelText("Markdown")[0]);
+    fireEvent.click(screen.getByAltText("close"));
+    fireEvent.click(screen.getByText("Add a question"));
+    expect(screen.getAllByLabelText("Markdown")[0]).not.toBeChecked();
+    expect(screen.getAllByLabelText("Markdown")[1]).toBeChecked();
+});
+
 test('inserts a pasted image at the cursor and uploads it before saving the question', async () => {
     question.textIsMarkdown = true;
     await startEditing();
