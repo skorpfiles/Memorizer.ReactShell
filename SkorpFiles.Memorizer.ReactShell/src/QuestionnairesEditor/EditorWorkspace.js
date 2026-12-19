@@ -14,7 +14,6 @@ class EditorWorkspace extends React.Component {
             listIsLoaded: false,
             listIsLoadedError: false,
             listLoadedErrorText: '',
-            scrollPositionIsOnKeeping: false,
         };
         this.setEditorMode = this.setEditorMode.bind(this);
         this.addQuestionnaire = this.addQuestionnaire.bind(this);
@@ -25,6 +24,7 @@ class EditorWorkspace extends React.Component {
 
         this.listRef = React.createRef();
         this.scrollPosition = 0;
+        this.scrollPositionIsOnKeeping = false;
         this.restoreScrollPosition = this.restoreScrollPosition.bind(this);
         this.saveScrollPosition = this.saveScrollPosition.bind(this);
     }
@@ -34,10 +34,8 @@ class EditorWorkspace extends React.Component {
     }
 
     restoreScrollPosition() {
-        if (this.state.scrollPositionIsOnKeeping) {
-            this.setState({
-                scrollPositionIsOnKeeping: false
-            });
+        if (this.scrollPositionIsOnKeeping) {
+            this.scrollPositionIsOnKeeping = false;
             setTimeout(() => {
                 window.scrollTo(0, this.scrollPosition);
             }, 0);
@@ -45,9 +43,7 @@ class EditorWorkspace extends React.Component {
     }
 
     saveScrollPosition() {
-        this.setState({
-            scrollPositionIsOnKeeping: true
-        });
+        this.scrollPositionIsOnKeeping = true;
         this.scrollPosition = window.scrollY;
     }
 
