@@ -3,6 +3,7 @@ import QuestionButton from './QuestionButton.js';
 import TypedAnswer from './TypedAnswer'
 import editIcon from '../Icons/edit.png';
 import MultilineText from '../../MultilineText.jsx';
+import MarkdownText from '../../MarkdownText.jsx';
 
 class QuestionInDisplayMode extends React.Component {
     constructor(props) {
@@ -22,6 +23,12 @@ class QuestionInDisplayMode extends React.Component {
             this.setState({ mouseOnElement: param });
     }
 
+    renderText(text, isMarkdown) {
+        return isMarkdown
+            ? (<MarkdownText text={text} images={this.props.images} handleImageError={this.props.handleImageError} />)
+            : (<MultilineText text={text} />);
+    }
+
     render() {
         return (
             <div style={{ display: "table", width: "100%", margin: "10px 0px", backgroundColor: "#87cefa", fontFamily: "Open Sans, sans-serif" }}
@@ -32,7 +39,7 @@ class QuestionInDisplayMode extends React.Component {
                     <div style={{ display: "table-cell", padding: "10px" }}>
                         <div style={{ width: "100%", display: "flex" }} >
                             <div style={{ flex: "1 0 0" }} >
-                                <MultilineText text={this.props.item.text} />
+                                {this.renderText(this.props.item.text, this.props.item.textIsMarkdown)}
                             </div>
                             <div>
                                 {this.state.mouseOnElement && (
@@ -48,7 +55,7 @@ class QuestionInDisplayMode extends React.Component {
                             <div style={{ display: "table-row" }}>
                                 {(this.props.item.type === "untypedAnswer" || this.props.item.type === "untypedAndTypedAnswers") && (
                                     <div style={{ display: "table-cell", padding: "0 10px" }} >
-                                        <MultilineText text={this.props.item.untypedAnswer} />
+                                        {this.renderText(this.props.item.untypedAnswer, this.props.item.untypedAnswerIsMarkdown)}
                                     </div>
                                 )}
                                 {this.props.item.type === "task" && (

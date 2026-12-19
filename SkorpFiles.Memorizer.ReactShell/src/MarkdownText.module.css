@@ -1,0 +1,69 @@
+.MarkdownText {
+    overflow-wrap: anywhere;
+}
+
+.MarkdownText > :first-child {
+    margin-top: 0;
+}
+
+.MarkdownText > :last-child {
+    margin-bottom: 0;
+}
+
+.MarkdownText h1 {
+    font-size: 1.4em;
+}
+
+.MarkdownText h2 {
+    font-size: 1.25em;
+}
+
+.MarkdownText h3 {
+    font-size: 1.1em;
+}
+
+.MarkdownText h4,
+.MarkdownText h5,
+.MarkdownText h6 {
+    font-size: 1em;
+}
+
+.MarkdownText img {
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+}
+
+.MarkdownText code {
+    padding: 0 3px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.MarkdownText pre {
+    padding: 5px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.1);
+    white-space: pre-wrap;
+}
+
+.MarkdownText pre code {
+    padding: 0;
+    background-color: transparent;
+}
+
+.MarkdownText blockquote {
+    margin-left: 0;
+    padding-left: 10px;
+    border-left: 3px solid gray;
+}
+
+.MarkdownText table {
+    border-collapse: collapse;
+}
+
+.MarkdownText th,
+.MarkdownText td {
+    padding: 2px 6px;
+    border: 1px solid gray;
+}

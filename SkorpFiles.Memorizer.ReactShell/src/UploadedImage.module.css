@@ -1,0 +1,40 @@
+.Skeleton {
+    display: inline-block;
+    max-width: 100%;
+    border-radius: 5px;
+    vertical-align: middle;
+    /* Translucent, to suit any background of the question. */
+    background-color: rgba(0, 0, 0, 0.12);
+    background-image: linear-gradient(90deg, transparent 25%, rgba(255, 255, 255, 0.45) 50%, transparent 75%);
+    background-size: 200% 100%;
+    animation: SkeletonShimmer 1.5s linear infinite;
+    /* The alternative text isn't shown over the skeleton. */
+    color: transparent;
+}
+
+/* Until the link is received, the size of the image isn't known either. */
+.UnknownSize {
+    width: 240px;
+    height: 140px;
+}
+
+.Unavailable {
+    color: dimgray;
+    font-style: italic;
+}
+
+@keyframes SkeletonShimmer {
+    from {
+        background-position: 150% 0;
+    }
+
+    to {
+        background-position: -50% 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .Skeleton {
+        animation: none;
+    }
+}

@@ -14,6 +14,8 @@ class Question extends React.Component {
             result = (
                 <QuestionInDisplayMode
                     item={this.props.item}
+                    images={this.props.images}
+                    handleImageError={this.props.handleImageError}
                     controlsBlocked={this.props.controlsBlocked}
                     startEditingQuestion={this.props.startEditingQuestion}
                     saveScrollPosition={this.props.saveScrollPosition}
@@ -25,9 +27,17 @@ class Question extends React.Component {
             result = (
                 <QuestionInEditMode
                     item={this.props.item}
+                    images={this.props.images}
+                    handleImageError={this.props.handleImageError}
+                    isSaving={this.props.isSaving}
+                    errorText={this.props.errorText}
                     cancelEdit={this.props.cancelEdit}
                     handleQuestionTextChange={this.props.handleQuestionTextChange}
+                    handleQuestionTextIsMarkdownChange={this.props.handleQuestionTextIsMarkdownChange}
                     handleQuestionUntypedAnswerChange={this.props.handleQuestionUntypedAnswerChange}
+                    handleQuestionUntypedAnswerIsMarkdownChange={this.props.handleQuestionUntypedAnswerIsMarkdownChange}
+                    attachImages={this.props.attachImages}
+                    deleteImage={this.props.deleteImage}
                     handleQuestionTypeChange={this.props.handleQuestionTypeChange}
                     handleReferenceChange={this.props.handleReferenceChange}
                     handleEnabledCheckboxChange={this.props.handleEnabledCheckboxChange}
