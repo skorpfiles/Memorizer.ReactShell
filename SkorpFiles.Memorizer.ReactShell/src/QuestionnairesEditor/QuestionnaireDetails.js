@@ -25,6 +25,8 @@ class QuestionnairesDetails extends React.Component {
             addingQuestionEnabled: false,
             addingQuestionLastType: "task",
             addingQuestionLastEstimatedTrainingTimeSeconds: 5,
+            addingQuestionLastTextIsMarkdown: false,
+            addingQuestionLastUntypedAnswerIsMarkdown: false,
             // The images used in the texts, by their IDs. An image without a URL isn't available to the user.
             // An image with a file is attached to the edited question, but not uploaded yet: until then it has a temporary ID.
             images: {}
@@ -296,7 +298,9 @@ class QuestionnairesDetails extends React.Component {
                     editingQuestionErrorText: '',
                     addingQuestionEnabled: false,
                     addingQuestionLastType: prevState.questionWithChanges.type,
-                    addingQuestionLastEstimatedTrainingTimeSeconds: prevState.questionWithChanges.estimatedTrainingTimeSeconds
+                    addingQuestionLastEstimatedTrainingTimeSeconds: prevState.questionWithChanges.estimatedTrainingTimeSeconds,
+                    addingQuestionLastTextIsMarkdown: prevState.questionWithChanges.textIsMarkdown,
+                    addingQuestionLastUntypedAnswerIsMarkdown: prevState.questionWithChanges.untypedAnswerIsMarkdown
                 }));
                 this.forgetImagesToUpload();
                 await this.refresh();
@@ -642,9 +646,9 @@ class QuestionnairesDetails extends React.Component {
                 id: uuidv4(),
                 type: this.state.addingQuestionLastType,
                 text: '',
-                textIsMarkdown: false,
+                textIsMarkdown: this.state.addingQuestionLastTextIsMarkdown,
                 untypedAnswer: '',
-                untypedAnswerIsMarkdown: false,
+                untypedAnswerIsMarkdown: this.state.addingQuestionLastUntypedAnswerIsMarkdown,
                 typedAnswers: [],
                 estimatedTrainingTimeSeconds: this.state.addingQuestionLastEstimatedTrainingTimeSeconds,
                 enabled: true,
