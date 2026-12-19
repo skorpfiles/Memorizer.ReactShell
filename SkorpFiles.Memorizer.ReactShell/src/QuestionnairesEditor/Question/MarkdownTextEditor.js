@@ -94,7 +94,7 @@ class MarkdownTextEditor extends React.Component {
                     <div style={{ flex: "1 0 auto" }} >
                         <TextareaAutosize
                             ref={this.textareaRef}
-                            style={{ width: "100%", border: "none", outline: "none", resize: "none", backgroundColor: "transparent", overflow: "hidden", fontSize: "1em", fontFamily: "Open Sans, sans-serif" }}
+                            style={{ display: "block", width: "100%", border: "none", outline: "none", resize: "none", backgroundColor: "transparent", overflow: "hidden", fontSize: "1em", fontFamily: "Open Sans, sans-serif" }}
                             id={this.props.id}
                             name={this.props.id}
                             value={this.props.text}
@@ -105,40 +105,42 @@ class MarkdownTextEditor extends React.Component {
                             placeholder={this.props.placeholder}
                         />
                     </div>
-                    {this.props.children}
-                </div>
-                {/* Not all browsers focus a clicked button, so clicking here just leaves the focus where it is. */}
-                <div
-                    ref={this.toolbarRef}
-                    className={MarkdownTextEditorCss.Toolbar}
-                    onMouseDown={(event) => event.preventDefault()}
-                    onBlur={this.handleBlur}
-                >
-                    <label title="Support Markdown text">
-                        <input
-                            type="checkbox"
-                            id={this.props.id + "IsMarkdown"}
-                            checked={this.props.isMarkdown}
-                            onChange={this.props.handleIsMarkdownChange}
-                        />
-                        Markdown
-                    </label>
-                    <button
-                        type="button"
-                        className={MarkdownTextEditorCss.AttachImageButton}
-                        title="Attach an image"
-                        disabled={!this.props.isMarkdown}
-                        onClick={this.handleAttachImageClick}
-                    >
-                        <img src={attachImageIcon} alt="" width="16px" />
-                    </button>
-                    <input
-                        ref={this.fileInputRef}
-                        type="file"
-                        accept={SupportedImageTypes.join(",")}
-                        style={{ display: "none" }}
-                        onChange={this.handleFileChoosing}
-                    />
+                    <div>
+                        {this.props.children}
+                        {/* Not all browsers focus a clicked button, so clicking here just leaves the focus where it is. */}
+                        <div
+                            ref={this.toolbarRef}
+                            className={MarkdownTextEditorCss.Toolbar}
+                            onMouseDown={(event) => event.preventDefault()}
+                            onBlur={this.handleBlur}
+                        >
+                            <label title="Support Markdown text">
+                                <input
+                                    type="checkbox"
+                                    id={this.props.id + "IsMarkdown"}
+                                    checked={this.props.isMarkdown}
+                                    onChange={this.props.handleIsMarkdownChange}
+                                />
+                                Markdown
+                            </label>
+                            <button
+                                type="button"
+                                className={MarkdownTextEditorCss.AttachImageButton}
+                                title="Attach an image"
+                                disabled={!this.props.isMarkdown}
+                                onClick={this.handleAttachImageClick}
+                            >
+                                <img src={attachImageIcon} alt="" width="16px" />
+                            </button>
+                            <input
+                                ref={this.fileInputRef}
+                                type="file"
+                                accept={SupportedImageTypes.join(",")}
+                                style={{ display: "none" }}
+                                onChange={this.handleFileChoosing}
+                            />
+                        </div>
+                    </div>
                 </div>
                 {this.props.isMarkdown && (
                     <div className={MarkdownTextEditorCss.Preview}>
