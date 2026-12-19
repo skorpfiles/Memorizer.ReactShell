@@ -9,6 +9,9 @@ import TypedAnswer from './TypedAnswer.js';
 import AddTypedAnswerButton from './AddTypedAnswerButton'
 import Label from './Label.js';
 import AddLabelControl from './AddLabelControl.js';
+import MarkdownTextEditor from './MarkdownTextEditor.js';
+import AttachedImage from './AttachedImage.js';
+import { findQuestionImageIds } from '../../MarkdownImages';
 
 class QuestionInEditMode extends React.Component {
     constructor(props) {
@@ -28,21 +31,22 @@ class QuestionInEditMode extends React.Component {
     }
 
     render() {
+        const imageIds = findQuestionImageIds(this.props.item);
         return (
             <div style={{ display: "table", width: "100%", margin: "10px 0px", backgroundColor: "white", fontFamily: "Open Sans, sans-serif" }}>
                 <div style={{ display: "table-row", fontSize: "1.5em", backgroundColor: "#E6E6FA" }}>
                     <div style={{ display: "table-cell", padding: "10px" }}>
-                        <div style={{ width: "100%", display: "flex" }} >
-                            <div style={{ flex: "1 0 auto" }} >
-                                <TextareaAutosize
-                                    style={{ width: "100%", border: "none", outline: "none", resize: "none", backgroundColor: "transparent", overflow: "hidden", fontSize: "1em", fontFamily: "Open Sans, sans-serif" }}
-                                    id="questionText"
-                                    name="questionText"
-                                    value={this.props.item.text}
-                                    onChange={(event) => this.props.handleQuestionTextChange(event)}
-                                    placeholder="Type the question."
-                                />
-                            </div>
+                        <MarkdownTextEditor
+                            id="questionText"
+                            text={this.props.item.text}
+                            isMarkdown={this.props.item.textIsMarkdown}
+                            images={this.props.images}
+                            handleTextChange={this.props.handleQuestionTextChange}
+                            handleIsMarkdownChange={this.props.handleQuestionTextIsMarkdownChange}
+                            handleImageError={this.props.handleImageError}
+                            attachImages={this.props.attachImages}
+                            placeholder="Type the question."
+                        >
                             <div style={{ display: "flex" }}>
                                 <select name="questionType" id="questionType" style={{ margin: "0 10px", height: "30px" }} value={this.props.item.type} onChange={(event) => this.props.handleQuestionTypeChange(event)}>
                                     <option value="task">Task</option>
@@ -54,7 +58,13 @@ class QuestionInEditMode extends React.Component {
                                 <QuestionButton itemId={this.props.item.id} icon={deleteIcon} altText="delete" buttonKey="delete" doAction={() => this.props.deleteQuestion(this.props.item.id)} />
                                 <QuestionButton itemId={this.props.item.id} icon={closeIcon} altText="close" buttonKey="close" doAction={() => this.props.cancelEdit()} />
                             </div>
-                        </div>
+                        </MarkdownTextEditor>
+                        {this.props.isSaving && (
+                            <div style={{ marginTop: "5px", fontSize: "1rem" }}>Saving...</div>
+                        )}
+                        {this.props.errorText && (
+                            <div role="alert" style={{ marginTop: "5px", fontSize: "1rem", color: "#b22222" }}>{this.props.errorText}</div>
+                        )}
                     </div>
                 </div>
                 {(this.props.item.type != "task") && (
@@ -64,12 +74,15 @@ class QuestionInEditMode extends React.Component {
                                 {(this.props.item.type == "untypedAnswer" || this.props.item.type == "untypedAndTypedAnswers") && (
                                     <div style={{ display: "table-row" }}>
                                         <div style={{ display: "table-cell", padding: "0 10px" }} >
-                                            <TextareaAutosize
-                                                style={{ width: "100%", border: "none", outline: "none", resize: "none", backgroundColor: "transparent", overflow: "hidden", fontSize: "1em", fontFamily: "Open Sans, sans-serif" }}
+                                            <MarkdownTextEditor
                                                 id="untypedAnswer"
-                                                name="untypedAnswer"
-                                                value={this.props.item.untypedAnswer}
-                                                onChange={(event) => this.props.handleQuestionUntypedAnswerChange(event)}
+                                                text={this.props.item.untypedAnswer}
+                                                isMarkdown={this.props.item.untypedAnswerIsMarkdown}
+                                                images={this.props.images}
+                                                handleTextChange={this.props.handleQuestionUntypedAnswerChange}
+                                                handleIsMarkdownChange={this.props.handleQuestionUntypedAnswerIsMarkdownChange}
+                                                handleImageError={this.props.handleImageError}
+                                                attachImages={this.props.attachImages}
                                                 placeholder="Type the untyped answer."
                                             />
                                         </div>
@@ -154,6 +167,26 @@ class QuestionInEditMode extends React.Component {
                                             addLabel={this.props.addLabel}
                                         />
                                     </div>
+                                </div>
+                            </div>
+                            <div style={{ display: "table-row" }}>
+                                <div style={{ width: "100%", display: "flex", flexWrap: "wrap", alignItems: "baseline", columnGap: "10px", padding: "5px 0" }}>
+                                    <label>Images:</label>
+                                    {imageIds.length > 0
+                                        ? (
+                                            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch", rowGap: "5px" }}>
+                                                {imageIds.map(imageId => (
+                                                    <AttachedImage
+                                                        key={imageId}
+                                                        id={imageId}
+                                                        image={this.props.images[imageId]}
+                                                        deleteImage={this.props.deleteImage}
+                                                        handleImageError={this.props.handleImageError}
+                                                    />
+                                                ))}
+                                            </div>
+                                        )
+                                        : (<span style={{ color: "gray" }}>No images</span>)}
                                 </div>
                             </div>
                         </div>
